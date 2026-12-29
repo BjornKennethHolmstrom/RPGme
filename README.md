@@ -1,130 +1,35 @@
 # RPGme
 
-RPGme is a social platform that lets people present themselves through customizable RPG-style character sheets. Express yourself, connect with others, and track your personal development in a fun, gamified way.
+Where every profile tells a tale: a playful character sheet for real life, in Swedish and English.
 
-## Features (In Development)
+You write straight onto the paper: class, level (your age), special abilities, companions, inventory, and ability scores with the story behind each one. Quests that are done become adventures. There is a die for suggestions, four kinds of paper, and a sheet to fill in for a friend. No points, streaks or accounts. What you write stays in your browser, and the page works offline once it has been opened.
 
-- 🎮 Customizable RPG character sheet profiles
-- 🎨 Multiple templates and themes
-- 🤝 Social connections and networking
-- 📊 Skill and achievement tracking
-- 🛠️ Flexible layout customization
-- 🔒 Privacy controls for profile sharing
-- 🌐 Real-time collaboration
-- 🎲 Interactive character builders
+## Run it
 
-## Tech Stack
+There is no build step and nothing to install.
 
-- **Frontend:**
-  - SvelteKit
-  - TypeScript
-  - Tailwind CSS
-  - Lucide Icons
+    npm start     # serves the folder at http://localhost:8000
+    npm test      # needs Node 22 or newer
 
-- **Backend & Infrastructure:**
-  - Supabase
-    - PostgreSQL database
-    - Authentication
-    - Real-time subscriptions
-  - Vercel (Deployment)
+To publish it, turn on GitHub Pages for the main branch and the root folder.
 
-## Getting Started
+## How it is put together
 
-### Prerequisites
+| File | What it does |
+| --- | --- |
+| `js/model.js` | What a sheet is made of, finishing a quest, columns, and cleaning of saved data. No page or storage, so it can be tested |
+| `js/text.js` | Writes and reads sheets as plain text, in the shape of the first RPGme sheet |
+| `js/sheet.js` | The paper. The same markup is written in, printed and made into a picture |
+| `js/arms.js` | Coats of arms and the die |
+| `js/picture.js` | Turns a sheet into a PNG |
+| `js/app.js` | Writing, menus and files. State is saved in the browser under `rpgme.v1` |
+| `js/i18n.js`, `js/about.js`, `data/ideas.js` | The texts, the questions and what the die can suggest |
+| `sw.js` | Offline support. Raise `VERSION` whenever a file changes |
 
-- Node.js (v18 or higher)
-- Git
-- A Supabase account
-- A Vercel account
+To add a kind of paper, add its name in `THEMES` and in the texts, and a `.p-name` block in `css/style.css`. To add a kind of box, add it in `BOXES`, with a heading and a question in both languages.
 
-### Installation
+The first version, from January 2025, was a social platform built with SvelteKit and PostgreSQL. It is in the history of this repository.
 
-1. Clone the repository:
-```bash
-git clone https://github.com/yourusername/rpgme.git
-cd rpgme
-```
+## Licence
 
-2. Install dependencies:
-```bash
-npm install
-```
-
-3. Set up Supabase:
-- Create a new project in Supabase
-- Copy the project URL and anon key
-- Create a `.env` file:
-```bash
-PUBLIC_SUPABASE_URL="your-project-url"
-PUBLIC_SUPABASE_ANON_KEY="your-anon-key"
-```
-
-4. Start the development server:
-```bash
-npm run dev
-```
-
-5. Build for production:
-```bash
-npm run build
-```
-
-### Deployment
-
-The project is configured for deployment on Vercel:
-1. Connect your GitHub repository to Vercel
-2. Configure environment variables in Vercel dashboard
-3. Deploy!
-
-## Development Status
-
-🚧 This project is currently in early development. Initial features and architecture are being implemented.
-
-### Current Progress
-- Basic project structure with SvelteKit
-- Template system implementation
-- Character sheet editor
-- Component library setup
-
-See [CHANGELOG.md](CHANGELOG.md) for detailed progress updates.
-
-## Features Coming Soon
-
-- User authentication via Supabase
-- Template sharing and discovery
-- Real-time character sheet updates
-- Social connections
-- Achievement system
-- Mobile responsiveness
-- Dark mode support
-
-## Contributing
-
-We welcome contributions! Please feel free to open issues or submit pull requests.
-
-### Development Guidelines
-- Use TypeScript for type safety
-- Follow Svelte best practices
-- Maintain responsive design
-- Write clear commit messages
-- Update documentation as needed
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments
-
-- Built with modern web technologies
-- Inspired by traditional RPG character sheets
-- Powered by the Svelte ecosystem
-- Enhanced by Supabase's real-time capabilities
-- Community-driven development approach
-
----
-
-For more information about the tools we use:
-- [SvelteKit](https://kit.svelte.dev/)
-- [Supabase](https://supabase.com/)
-- [Vercel](https://vercel.com/)
-- [Tailwind CSS](https://tailwindcss.com/)
+MIT, see `LICENSE`. The typefaces have their own open licence in `fonts/OFL.txt`.
